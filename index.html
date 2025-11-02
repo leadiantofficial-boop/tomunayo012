@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>POINTMOX — Websites, Logos & Brand Identities for Lawyers</title>
+<style>
+  /* ===== Variables ===== */
+  :root{
+    --red: #ff0000;
+    --black: #0b0b0b;
+    --near-black: #111;
+    --white: #ffffff;
+    --muted: #d6d6d6;
+    --max-width: 1100px;
+  }
+
+  /* ===== Base ===== */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:var(--near-black);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    scroll-behavior:smooth;
+  }
+  a{color:inherit}
+  .container{width:100%;max-width:var(--max-width);margin:0 auto;padding:0 20px}
+
+  /* ===== HERO (image with overlay + centered content) ===== */
+  .hero{
+    height:100vh;
+    background: url("andrew-kliatskyi-MaVm_A0xhKk-unsplash.jpg") center/cover no-repeat;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:var(--white);
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.55) 100%);
+  }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    max-width:900px;
+    padding: 0 24px;
+    opacity:0;
+    transform: translateY(10px);
+    transition: all 700ms cubic-bezier(.2,.9,.2,1);
+  }
+  .hero.show .hero-inner{ opacity:1; transform:none; }
+  .brand {
+    font-weight:800;
+    letter-spacing:0.6px;
+    font-size: clamp(28px, 4.5vw, 48px);
+    margin-bottom: 12px;
+  }
+  .service-line {
+    font-size: clamp(16px, 2.1vw, 20px);
+    color: #eee;
+    margin-bottom:18px;
+  }
+  .hero-cta{
+    display:inline-block;
+    background:var(--red);
+    color:var(--white);
+    padding:12px 28px;
+    border-radius:8px;
+    font-weight:700;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    transition: transform .18s ease, box-shadow .18s ease, opacity .18s;
+    text-decoration:none;
+  }
+  .hero-cta:hover{ transform:translateY(-3px); box-shadow:0 12px 28px rgba(0,0,0,0.32); opacity:.95 }
+
+  /* ===== BLACK STATEMENT BANNER ===== */
+  .banner{
+    background:var(--black);
+    color:var(--white);
+    padding:48px 0;
+    text-align:center;
+  }
+  .banner .container{ display:flex; align-items:center; justify-content:center; }
+  .banner p{
+    max-width:900px;
+    font-size: clamp(18px, 2vw, 20px);
+    color:var(--muted);
+  }
+  .banner .highlight{ color:var(--red); font-weight:700; }
+
+  /* ===== ABOUT (white) ===== */
+  #about{
+    background:var(--white);
+    padding:80px 0;
+  }
+  .about-grid{
+    display:flex;
+    gap:40px;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+  }
+  .about-photo{
+    width:260px;
+    height:260px;
+    border-radius:12px;
+    overflow:hidden;
+    flex:0 0 260px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  }
+  .about-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .about-text{ flex:1; min-width:260px; max-width:680px; }
+  .about-text h2{ font-size:28px; margin-bottom:14px; font-weight:700; color:var(--near-black) }
+  .about-text p{ font-size:16px; color:#333; white-space:pre-line }
+
+  /* ===== SERVICES (black) ===== */
+  #services{
+    background:var(--black);
+    color:var(--white);
+    padding:80px 0;
+    text-align:center;
+  }
+  .services-grid{ display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+  .service-card{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.06);
+    padding:28px;
+    border-radius:10px;
+    width:300px;
+    color:var(--white);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .service-card h3{ margin-bottom:10px; font-size:18px; font-weight:700; }
+  .service-card p{ color: #d9d9d9; font-size:14px; line-height:1.5 }
+  .service-card:hover{ transform:translateY(-8px); box-shadow: 0 12px 30px rgba(0,0,0,0.5) }
+
+  /* ===== PORTFOLIO (white) ===== */
+  #portfolio{
+    background:var(--white);
+    padding:80px 0;
+    text-align:center;
+  }
+  .portfolio-grid{ display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+  .portfolio-card{
+    background:#f7f7f7;
+    border-radius:10px;
+    width:300px;
+    padding:18px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    transition: transform .18s ease;
+    text-align:left;
+  }
+  .portfolio-card img{ border-radius:8px; margin-bottom:10px; width:100%; height:auto; }
+  .portfolio-card:hover{ transform:translateY(-8px) }
+
+  /* ===== CONTACT (black) ===== */
+  #contact{
+    background:var(--black);
+    color:var(--white);
+    padding:80px 0;
+    text-align:center;
+  }
+  #contact form{ max-width:720px;margin:0 auto }
+  .input, textarea{
+    width:100%;
+    padding:12px 14px;
+    border-radius:8px;
+    border: none;
+    outline: none;
+    margin-bottom:12px;
+    font-size:15px;
+  }
+  textarea{ min-height:140px; resize:none }
+  .btn-red{ background:var(--red); color:var(--white); padding:12px 26px; border-radius:8px; border:none; font-weight:700; cursor:pointer }
+  .btn-red:hover{ opacity:.95; transform:translateY(-3px) }
+
+  /* ===== Footer ===== */
+  footer{ background:var(--near-black); color:var(--white); padding:20px 0; text-align:center; font-size:13px }
+
+  /* ===== Utility & Animations ===== */
+  .fade-up{ opacity:0; transform: translateY(18px); transition: all 600ms cubic-bezier(.2,.9,.2,1); }
+  .fade-up.in{ opacity:1; transform:none; }
+  .mt-20{ margin-top:20px }
+
+  /* ===== Responsive ===== */
+  @media (max-width:880px){
+    .about-grid{ gap:20px }
+    .about-photo{ width:200px;height:200px;flex:0 0 200px }
+    .container{ padding:0 18px }
+  }
+  @media (max-width:520px){
+    .hero-inner{ padding:0 12px }
+    .brand{ font-size:26px }
+    .hero-cta{ padding:10px 20px }
+    .services-grid, .portfolio-grid{ flex-direction:column; align-items:center }
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero" role="banner" aria-label="POINTMOX hero">
+    <div class="hero-inner container" id="heroInner">
+      <div class="brand">POINTMOX</div>
+      <div class="service-line">Websites, Logos & Brand Identities — for Lawyers.</div>
+      <a class="hero-cta" href="#about" id="seeWorkBtn">See My Work</a>
+    </div>
+  </header>
+
+  <!-- STATEMENT BANNER (black) -->
+  <div class="banner" role="region" aria-label="Statement banner">
+    <div class="container">
+      <p><span class="highlight">Design isn’t decoration.</span> It’s persuasion — and I make it work for lawyers who need to look trusted, sharp, and decisive.</p>
+    </div>
+  </div>
+
+  <!-- ABOUT (white) -->
+  <section id="about" class="container" aria-labelledby="about-heading">
+    <div class="about-grid">
+      <div class="about-photo fade-up" id="photoBlock">
+        <img src="fa090346-b96d-4b96-a738-4e73a4a993e4.png" alt="Mello profile picture">
+      </div>
+
+      <div class="about-text fade-up" id="aboutText">
+        <h2 id="about-heading">Fast. Smart. Precise.</h2>
+        <p>
+I move fast, think sharp, and get things done. I build websites, logos, and full brand identities that help lawyers win trust and clients — before the first call.
+Every project is focused on results.
+
+        <div class="mt-20">
+          <strong>Mello Ntombela</strong> — Founder, POINTMOX
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES (black) -->
+  <section id="services" aria-labelledby="services-heading">
+    <div class="container">
+      <h2 id="services-heading" style="color:var(--white);">Services</h2>
+      <div class="services-grid mt-20">
+        <div class="service-card fade-up">
+          <h3>Logo Design</h3>
+          <p>Bold, legal-focused logos designed to signal authority and trust at a glance.</p>
+        </div>
+
+        <div class="service-card fade-up">
+          <h3>Website Design</h3>
+          <p>High-converting, fast, and clean sites that make firms look established and credible.</p>
+        </div>
+
+        <div class="service-card fade-up">
+          <h3>Brand Identity</h3>
+          <p>Full visual systems — color, typography, messaging — that position lawyers to win.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO (white) -->
+  <section id="portfolio" aria-labelledby="portfolio-heading">
+    <div class="container">
+      <h2 id="portfolio-heading">Portfolio</h2>
+      <div class="portfolio-grid mt-20">
+        
+        <div class="portfolio-card fade-up">
+          <img src="wmremove-transformed.jpeg" 
+               alt="Law firm website mockup">
+          <strong>Minimalistic logo mockup</strong>
+          <div style="margin-top:8px;color:#666;font-size:14px">
+            Website + Logo for a Corporate Law Firm.
+          </div>
+        </div>
+
+        <div class="portfolio-card fade-up">
+          <img src="993b96c5-d7f5-4d7f-9d00-79d04c8a1fda.png" 
+               alt="Legal office desk mockup">
+          <strong>Attorney logo</strong>
+          <div style="margin-top:8px;color:#666;font-size:14px">
+            Sleek personal brand site for a private attorney.
+          </div>
+        </div>
+
+        <div class="portfolio-card fade-up">
+          <img src="6039dd9e-b2f4-4b2f-bdb9-07dbf21029d6.png" 
+               alt="Brand identity mockup">
+          <strong>lawyer Websites</strong>
+          <div style="margin-top:8px;color:#666;font-size:14px">
+            Full brand identity package: colors, logo, and tone.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT (black) -->
+  <section id="contact" aria-labelledby="contact-heading">
+    <div class="container">
+      <h2 id="contact-heading" style="color:var(--white)">Work With Me</h2>
+
+      <form id="contactForm" class="mt-20" onsubmit="return handleSubmit(event)">
+        <input class="input" name="name" placeholder="Your name" required />
+        <input class="input" type="email" name="email" placeholder="Your email" required />
+        <textarea name="message" placeholder="Tell me about the project" required></textarea>
+        <div style="margin-top:12px">
+          <button class="btn-red" type="submit">Send</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2025 POINTMOX. Built by Mello.</div>
+  </footer>
+
+<script>
+  // Hero entrance
+  window.addEventListener('load', () => {
+    document.querySelector('.hero').classList.add('show');
+    document.getElementById('heroInner').classList.add('fade-up','in');
+  });
+
+  // Simple reveal on scroll
+  const faders = Array.from(document.querySelectorAll('.fade-up'));
+  const revealOnScroll = () => {
+    const triggerBottom = window.innerHeight * 0.9;
+    faders.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if(rect.top < triggerBottom){
+        el.classList.add('in');
+      }
+    });
+  };
+  window.addEventListener('scroll', revealOnScroll);
+  revealOnScroll();
+
+  // Contact form handler (placeholder: prevents page reload; show quick UI feedback)
+  function handleSubmit(e){
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-red');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    setTimeout(() => {
+      btn.textContent = 'Sent';
+      btn.style.opacity = 0.9;
+      alert('Message sent — I will get back to you. (Demo handler)');
+      btn.disabled = false;
+      btn.textContent = 'Send';
+      e.target.reset();
+    }, 900);
+    return false;
+  }
+</script>
+</body>
+</html>
